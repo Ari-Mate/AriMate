@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AriMate - 아리소리 매점 당번 관리</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 상단 네비게이션 -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">Ari<span>Mate</span></div>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-tab="schedule">주간 당번 달력</button>
+                <button class="nav-btn" data-tab="members">멤버 관리 (1·2·3학년)</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 히어로 배너 -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-sub">아리소리(Ari-sori) 매점 운영을 보다 더 쉽게, 더 편리하게</p>
+            <h1 class="hero-title">주간 매점 당번 & 대타 관리 시스템</h1>
+            <p class="hero-desc">월요일부터 금요일까지 1학년과 2학년 1:1 매칭 당번을 한눈에 확인하고 대타를 변경할 수 있습니다.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- 탭 1: 주간 당번 달력 & 대타 관리 -->
+        <section id="tab-schedule" class="tab-content active">
+            <div class="control-bar">
+                <div class="week-selector">
+                    <label for="week-select">주차 선택:</label>
+                    <select id="week-select"></select>
+                    <button id="add-week-btn" class="btn btn-outline">+ 새 주차 추가</button>
+                </div>
+                <div class="action-buttons">
+                    <button id="auto-assign-btn" class="btn btn-primary">🎲 월~금 1:1 랜덤 배정</button>
+                </div>
+            </div>
+
+            <!-- 달력형 주간 당번표 섹션 -->
+            <div class="card-section">
+                <div class="calendar-header-title">
+                    <h2 id="current-week-title">12월 1주차 매점 당번표</h2>
+                    <p class="guide-text">💡 표 안의 <b>학생 이름을 클릭</b>하면 대타를 지정할 수 있습니다.</p>
+                </div>
+
+                <div id="week-grid" class="week-grid"></div>
+            </div>
+
+            <!-- 대타 변경 기록 -->
+            <div class="card-section log-section">
+                <div class="section-header">
+                    <h3>🔄 대타 변경 기록</h3>
+                    <button id="clear-log-btn" class="btn-text">기록 초기화</button>
+                </div>
+                <ul id="sub-log-list" class="log-list">
+                    <li class="empty-log">아직 대타 변경 기록이 없습니다.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 탭 2: 학년별 멤버 관리 -->
+        <section id="tab-members" class="tab-content">
+            <div class="card-section">
+                <div class="section-header">
+                    <h2>학년별 멤버 관리</h2>
+                    <div class="grade-tabs">
+                        <button class="grade-btn active" data-grade="1">1학년</button>
+                        <button class="grade-btn" data-grade="2">2학년</button>
+                        <button class="grade-btn" data-grade="3">3학년</button>
+                    </div>
+                </div>
+
+                <form id="add-member-form" class="add-form">
+                    <input type="text" id="member-class" placeholder="학번/반 (예: 1-2)" required>
+                    <input type="text" id="member-name" placeholder="학생 이름" required>
+                    <button type="submit" class="btn btn-primary">+ 멤버 추가</button>
+                </form>
+
+                <div class="member-stats">
+                    <span id="member-count-text">1학년 총 0명</span>
+                    <small class="hint">* 월~금 주간 배정에는 1학년, 2학년이 각각 최소 5명 이상 필요합니다. (3학년은 예비/관리 인원)</small>
+                </div>
+
+                <div id="member-list" class="member-grid">
+                    <!-- JS로 렌더링 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 대타 변경 모달 -->
+    <div id="sub-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>매점 대타 지정</h3>
+            <p id="sub-modal-desc" class="modal-desc"></p>
+
+            <div class="form-group">
+                <label for="sub-member-select">대타 뛸 학생 선택 (동일 학년):</label>
+                <select id="sub-member-select"></select>
+            </div>
+
+            <div class="form-group">
+                <label for="sub-reason">대타 사유 (선택):</label>
+                <input type="text" id="sub-reason" placeholder="예: 병원 진료, 동아리 행사 등">
+            </div>
+
+            <div class="modal-actions">
+                <button id="cancel-sub-btn" class="btn btn-outline">취소</button>
+                <button id="confirm-sub-btn" class="btn btn-primary">대타 확정</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
